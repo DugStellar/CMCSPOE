@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="CMCSPOE.Views.ClaimTrackingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vm="clr-namespace:CMCSPOE.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:ClaimTrackingViewModel}"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="900">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Lecturer: Track Claim Status" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <DataGrid Grid.Row="1" 
+                  ItemsSource="{Binding LecturerClaims}" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  CanUserAddRows="False">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Claim ID" Binding="{Binding Id}" Width="Auto"/>
+                <DataGridTextColumn Header="Date Submitted" Binding="{Binding CreationDate, StringFormat='{}{0:dd/MM/yyyy}'}" Width="Auto"/>
+                <DataGridTextColumn Header="Hours" Binding="{Binding HoursWorked}" Width="Auto"/>
+                <DataGridTextColumn Header="Rate" Binding="{Binding HourlyRate, StringFormat={}{0:C}}" Width="Auto"/>
+                <DataGridTextColumn Header="Total Amount" Binding="{Binding TotalAmount, StringFormat={}{0:C}}" Width="Auto"/>
+
+                <DataGridTextColumn Header="Status" Binding="{Binding OverallStatus}" Width="*"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

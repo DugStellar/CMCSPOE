@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="CMCSPOE.Views.ClaimVerificationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:CMCSPOE.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             mc:Ignorable="d" 
+             d:DataContext="{d:DesignInstance Type=vm:TwoTierVerificationViewModel}"
+             d:DesignHeight="650" d:DesignWidth="1000">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Verification Dashboard" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="1. Program Coordinator Review (Initial Approval)" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,10" Foreground="#007ACC"/>
+
+                <DataGrid ItemsSource="{Binding CoordinatorPendingClaims}" 
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True" 
+                          Height="500">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
+                        <DataGridTextColumn Header="Lecturer" Binding="{Binding LecturerId}" Width="Auto"/>
+                        <DataGridTextColumn Header="Hours" Binding="{Binding HoursWorked}" Width="Auto"/>
+                        <DataGridTextColumn Header="Amount" Binding="{Binding TotalAmount, StringFormat={}{0:C}}" Width="Auto"/>
+                        <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+
+                        <DataGridTemplateColumn Header="Action" Width="Auto">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Approve" 
+                                                Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.CoordinatorApproveCommand}"
+                                                CommandParameter="{Binding}" Margin="0,0,5,0" Style="{StaticResource SubmitButtonStyle}"/>
+                                        <Button Content="Reject" 
+                                                Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.CoordinatorRejectCommand}"
+                                                CommandParameter="{Binding}" Style="{StaticResource RejectButtonStyle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="2. Academic Manager (Final Approval for Payment)" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,10" Foreground="#4CAF50"/>
+
+                <DataGrid ItemsSource="{Binding ManagerPendingClaims}" 
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True" 
+                          Height="500">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto"/>
+                        <DataGridTextColumn Header="Lecturer" Binding="{Binding LecturerId}" Width="Auto"/>
+                        <DataGridTextColumn Header="Amount" Binding="{Binding TotalAmount, StringFormat={}{0:C}}" Width="Auto"/>
+                        <DataGridTextColumn Header="Coordinator Status" Binding="{Binding CoordinatorStatus}" Width="*"/>
+
+                        <DataGridTemplateColumn Header="Final Action" Width="Auto">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="Final Approve" 
+                                                Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.ManagerApproveCommand}"
+                                                CommandParameter="{Binding}" Margin="0,0,5,0" Style="{StaticResource SubmitButtonStyle}"/>
+                                        <Button Content="Final Reject" 
+                                                Command="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.ManagerRejectCommand}"
+                                                CommandParameter="{Binding}" Style="{StaticResource RejectButtonStyle}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
